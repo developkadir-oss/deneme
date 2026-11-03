@@ -1,0 +1,510 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Üsküdar Sponsor Turu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: tek sütun, üstte yapışkan gün sekmeleri, altında rota sırasıyla durak kartları. Sol rayda öneri saati ve bağlantı çizgisi. */
+  :root {
+    --bg: #edf2f3;
+    --surface: #ffffff;
+    --ink: #12262b;
+    --muted: #566b71;
+    --line: #d3dfe2;
+    --accent: #0b6b78;
+    --accent-ink: #ffffff;
+    --accent-soft: #d9eef1;
+    --ok: #1b7a46;
+    --ok-soft: #ddf1e4;
+    --no: #a83a3a;
+    --no-soft: #f6e0e0;
+    --mid: #7d5200;
+    --mid-soft: #f8ebcf;
+    --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --f-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1719;
+      --surface: #142427;
+      --ink: #e6f0f2;
+      --muted: #93aab0;
+      --line: #25393d;
+      --accent: #4fc3d2;
+      --accent-ink: #06262b;
+      --accent-soft: #16373c;
+      --ok: #6fd39a;
+      --ok-soft: #173a27;
+      --no: #f09a9a;
+      --no-soft: #402123;
+      --mid: #f0c26a;
+      --mid-soft: #3b2f14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1719;
+    --surface: #142427;
+    --ink: #e6f0f2;
+    --muted: #93aab0;
+    --line: #25393d;
+    --accent: #4fc3d2;
+    --accent-ink: #06262b;
+    --accent-soft: #16373c;
+    --ok: #6fd39a;
+    --ok-soft: #173a27;
+    --no: #f09a9a;
+    --no-soft: #402123;
+    --mid: #f0c26a;
+    --mid-soft: #3b2f14;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    line-height: 1.45;
+    padding-block: 0 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--bg);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  header { padding-top: 20px; display: grid; gap: 8px; }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sub { margin: 0; color: var(--muted); }
+  .progress { display: grid; gap: 6px; margin-top: 6px; }
+  .progress-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+  .progress-top b { font-variant-numeric: tabular-nums; }
+  .track { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .t-done { background: var(--accent); }
+  .track .t-ok { background: var(--ok); }
+
+  .bar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--bg);
+    padding: 12px 0 10px;
+  }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    gap: 2px;
+    min-height: 56px;
+  }
+  .tab .t1 { font-family: var(--f-display); font-weight: 600; font-size: 17px; }
+  .tab .t2 { font-size: 12.5px; color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .tab[aria-selected="true"] .t2 { color: var(--accent-ink); opacity: 0.85; }
+
+  .dayinfo { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 99px;
+    padding: 6px 12px;
+    min-height: 36px;
+    cursor: pointer;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  ol.stops { list-style: none; margin: 0; padding: 0; }
+  .stop { display: grid; grid-template-columns: 50px minmax(0, 1fr); column-gap: 10px; }
+  .rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 14px; }
+  .time { font-family: var(--f-mono); font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); flex: none; }
+  .line { flex: 1; width: 2px; background: var(--line); min-height: 12px; }
+  .stop:last-child .line { visibility: hidden; }
+  .stop[data-state="gorustum"] .dot { border-color: var(--mid); }
+  .stop[data-state="evet"] .dot { border-color: var(--ok); background: var(--ok); }
+  .stop[data-state="hayir"] .dot { border-color: var(--no); background: var(--no); }
+
+  .card {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stop[data-state="evet"] .card { border-color: var(--ok); }
+  .stop[data-state="hayir"] .card { opacity: 0.72; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h3 { font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 1.2; margin: 0; min-width: 0; text-wrap: balance; }
+  .rate { font-family: var(--f-mono); font-size: 13px; white-space: nowrap; color: var(--muted); }
+  .meta { margin: 0; color: var(--muted); font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12.5px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); }
+  .badge.warn { background: var(--mid-soft); color: var(--mid); }
+
+  .phone { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .num { font-family: var(--f-mono); font-weight: 500; font-size: 15px; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; margin-right: 2px; }
+  .act {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 14px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: transparent; text-decoration: none; color: var(--ink);
+    cursor: pointer; font-size: 14px; font-weight: 500;
+  }
+  .act.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; }
+  .seg button {
+    min-height: 40px; border-radius: 10px; border: 1px solid var(--line);
+    background: transparent; cursor: pointer; font-size: 14px;
+  }
+  .seg button[aria-pressed="true"] { font-weight: 600; }
+  .seg button[data-val="bekliyor"][aria-pressed="true"] { background: var(--line); }
+  .seg button[data-val="gorustum"][aria-pressed="true"] { background: var(--mid-soft); border-color: var(--mid); color: var(--mid); }
+  .seg button[data-val="evet"][aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .seg button[data-val="hayir"][aria-pressed="true"] { background: var(--no-soft); border-color: var(--no); color: var(--no); }
+
+  .note {
+    width: 100%; min-height: 40px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg);
+  }
+  .note::placeholder { color: var(--muted); }
+
+  .empty { padding: 24px 0; color: var(--muted); text-align: center; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .foot { margin-top: 20px; color: var(--muted); font-size: 13.5px; display: grid; gap: 6px; }
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--ink); color: var(--bg);
+    padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 20;
+    max-width: calc(100% - 32px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress .track i { transition: width 0.25s ease; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Üsküdar Sponsor Turu</h1>
+    <p class="sub">Vize haftası yemek sponsorluğu için 23 mekan, 2 günlük rota.</p>
+    <div class="progress" aria-live="polite">
+      <div class="progress-top"><span id="p-done"></span><span id="p-ok"></span></div>
+      <div class="track" aria-hidden="true"><i class="t-ok" id="bar-ok"></i><i class="t-done" id="bar-done"></i></div>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Gün seçimi">
+      <button class="tab" role="tab" id="tab-1" data-day="1"><span class="t1">Gün 1</span><span class="t2" id="t2-1"></span></button>
+      <button class="tab" role="tab" id="tab-2" data-day="2"><span class="t1">Gün 2</span><span class="t2" id="t2-2"></span></button>
+    </div>
+  </div>
+
+  <p class="dayinfo" id="dayinfo"></p>
+  <div class="filters" role="group" aria-label="Durum filtresi" id="filters"></div>
+
+  <ol class="stops" id="stops"></ol>
+
+  <div class="tools">
+    <button class="act primary" id="copy-summary" type="button">Özeti kopyala</button>
+    <button class="act" id="reset" type="button">Durumları sıfırla</button>
+  </div>
+  <div class="foot">
+    <span>Saatler öneridir. Yürüme ve bekleme süresine göre kayabilir.</span>
+    <span>Durumlar ve notlar yalnızca bu telefondaki uygulamada saklanır.</span>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  var KEY = 'uskudar-sponsor-turu-v1';
+  var STATUS = [
+    { v: 'bekliyor', l: 'Bekliyor' },
+    { v: 'gorustum', l: 'Görüştüm' },
+    { v: 'evet', l: 'Evet dedi' },
+    { v: 'hayir', l: 'Hayır dedi' }
+  ];
+  var DAYS = {
+    1: { sub: 'Yürüyerek, ~3 saat', info: 'Salacak\'tan Selamiali\'ye tek hat, hepsi yürüme mesafesinde.' },
+    2: { sub: 'Araçla, ~4,5 saat', info: 'Çengelköy\'den Bulgurlu\'ya iniyor, taksi veya otobüs gerekir. Zaman yetmezse Nou ve Dilruba\'yı atla, günü Patso\'dan başlat.' }
+  };
+
+  var P = [
+    { id: 'filizler', day: 1, time: '13:00', name: 'Filizler Köftecisi', cat: 'Lokanta ve köfte', rating: '4.0', phone: '0216 342 00 00', hours: '08:00–22:30', map: 'https://maps.google.com/?cid=6035943672874678258', badges: [['Büyük işletme, müdürle görüş', 1]] },
+    { id: 'katibim', day: 1, time: '13:20', name: 'Katibim', cat: 'Lokanta ve köfte', rating: '4.0', phone: '0216 310 90 80', hours: '08:00–02:00', map: 'https://maps.google.com/?cid=1259880741174669579', badges: [['Büyük işletme, müdürle görüş', 1]] },
+    { id: 'donerbank', day: 1, time: '13:45', name: 'Döner Bank Üsküdar', cat: 'Kebap ve döner', rating: '4.5', phone: '0501 650 07 24', hours: '10:00–03:00', map: 'https://maps.google.com/?cid=5429924511026605366', badges: [] },
+    { id: 'bagevi', day: 1, time: '14:05', name: 'Bağevi Kebapçısı', cat: 'Kebap ve döner', rating: '4.8', phone: '0533 815 45 27', hours: '11:00–22:00', map: 'https://maps.google.com/?cid=1649218716712017235', badges: [] },
+    { id: 'sokakdoner', day: 1, time: '14:15', name: 'Üsküdar Sokak Dönercisi & Kebapçısı', cat: 'Kebap ve döner', rating: '4.7', phone: '0542 249 43 53', hours: '09:00–23:00', map: 'https://maps.google.com/?cid=5228141332751502137', badges: [] },
+    { id: 'limon', day: 1, time: '14:25', name: 'Limon Pide Kebap Evi', cat: 'Kebap ve döner', rating: '3.6', phone: '0216 553 43 43', hours: '08:00–23:00', map: 'https://maps.google.com/?cid=8463751330214209643', badges: [] },
+    { id: 'speedys', day: 1, time: '14:35', name: 'Speedy\'s Pizza Cafe', cat: 'Pizza ve burger', rating: '3.9', phone: '0216 693 33 33', hours: '11:00–01:00', map: 'https://maps.google.com/?cid=14464846727701432032', badges: [] },
+    { id: 'kanaat', day: 1, time: '14:45', name: 'Kanaat Lokantası', cat: 'Lokanta ve köfte', rating: '3.7', phone: '0216 553 37 91', hours: '07:00–22:30', map: 'https://maps.google.com/?cid=8244049806326015179', badges: [] },
+    { id: 'mikail', day: 1, time: '15:10', name: 'Çiğköfteci Mikail Yaman', cat: 'Lahmacun, pide, çiğ köfte', rating: '4.8', phone: '0216 341 41 14', hours: '11:00–23:00', map: 'https://maps.google.com/?cid=13124039346479023188', badges: [] },
+    { id: 'waymis', day: 1, time: '15:30', name: 'Waymis Tost & Coffee', cat: 'Tost ve kafe', rating: '4.8', phone: '0540 390 34 37', hours: 'Hafta içi 07:00–22:00', map: 'https://maps.google.com/?cid=15869853345985113718', badges: [['Hafta sonu 09:00–17:00', 1]] },
+    { id: 'atlas', day: 1, time: '15:50', name: 'Atlas Kebap', cat: 'Kebap ve döner', rating: '4.9', phone: '0216 310 18 67', hours: '09:00–02:00', map: 'https://maps.google.com/?cid=2746055100283980444', badges: [] },
+
+    { id: 'nou', day: 2, time: '13:00', name: 'Nou Breakfast Club & Coffee', cat: 'Tost ve kafe', rating: '4.4', phone: '0535 831 72 73', hours: '09:00–20:00', map: 'https://maps.google.com/?cid=4608156591358228106', badges: [['Pazartesi kapalı', 1], ['Kuzeyde tek başına', 0]] },
+    { id: 'dilruba', day: 2, time: '13:40', name: 'Dilruba İstanbul', cat: 'Lokanta ve köfte', rating: '4.1', phone: '0216 492 15 00', hours: '08:00–23:00', map: 'https://maps.google.com/?cid=5992184841925081245', badges: [['Pazartesi kapalı', 1], ['Yokuşlu, taksi iyi olur', 0]] },
+    { id: 'patso', day: 2, time: '14:10', name: 'Patso Burger', cat: 'Pizza ve burger', rating: '4.2', phone: '0216 342 95 90', hours: '10:00–04:00', map: 'https://maps.google.com/?cid=2516403458504264740', badges: [['Pazartesi kapalı', 1]] },
+    { id: 'tebessum', day: 2, time: '14:35', name: 'Tebessüm Coffee', cat: 'Tost ve kafe', rating: '4.7', phone: '0552 536 81 27', hours: '08:00–20:00', map: 'https://maps.google.com/?cid=15243756260763541428', badges: [['Belediye projesi, sponsorluğa açık olabilir', 0]] },
+    { id: 'caglar', day: 2, time: '15:05', name: 'Çağlar Antakya Tost & Coffee', cat: 'Tost ve kafe', rating: '4.6', phone: '0533 328 00 31', hours: '08:00–00:00', map: 'https://maps.google.com/?cid=9256725685384376641', badges: [] },
+    { id: 'kuzguncuk', day: 2, time: '15:30', name: 'Tarihi Kuzguncuk Fırını (Acıbadem)', cat: 'Lokanta ve fırın', rating: '4.8', phone: '0530 951 30 98', hours: '06:00–00:00', map: 'https://maps.google.com/?cid=6525651906349793743', badges: [] },
+    { id: 'gantep1', day: 2, time: '16:00', name: 'Gaziantep Kuzu Lahmacun (Ayazma Cd.)', cat: 'Lahmacun, pide, çiğ köfte', rating: '4.6', phone: '0532 301 63 34', hours: '09:00–02:00', map: 'https://maps.google.com/?cid=14379371192496248942', badges: [] },
+    { id: 'gantep2', day: 2, time: '16:15', name: 'G.antep Kuzu Lahmacun (Anıl Sk.)', cat: 'Lahmacun, pide, çiğ köfte', rating: '4.9', phone: '0533 350 91 27', hours: '10:00–23:00', map: 'https://maps.google.com/?cid=1708445988015397233', badges: [] },
+    { id: 'bigbaker', day: 2, time: '16:35', name: 'Big Baker', cat: 'Pizza ve burger', rating: '4.2', phone: '0533 263 89 97', hours: '11:00–22:00', map: 'https://maps.google.com/?cid=5010136696376341040', badges: [] },
+    { id: 'lapie', day: 2, time: '17:00', name: 'La Pie Pizza Üsküdar', cat: 'Pizza ve burger', rating: '4.7', phone: '0501 574 75 34', hours: '11:00–02:00', map: 'https://maps.google.com/?cid=16383419306558738152', badges: [] },
+    { id: 'merkez', day: 2, time: '17:20', name: 'Merkez Kebap & Döner', cat: 'Kebap ve döner', rating: '4.2', phone: '0216 443 53 16', hours: '06:00–22:00', map: 'https://maps.google.com/?cid=607084974118257886', badges: [] },
+    { id: 'alayli', day: 2, time: '17:35', name: 'Alaylı Pide Lahmacun', cat: 'Lahmacun, pide, çiğ köfte', rating: '4.5', phone: '0216 434 58 68', hours: '11:00–22:00', map: 'https://maps.google.com/?cid=13064532466881588071', badges: [] }
+  ];
+
+  var state = load();
+  var day = 1;
+  var filter = 'hepsi';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $('stops');
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && o.s && o.n) return o;
+    } catch (e) {}
+    return { s: {}, n: {} };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function st(id) { return state.s[id] || 'bekliyor'; }
+  function tel(p) { return '+90' + p.replace(/\D/g, '').replace(/^0/, ''); }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+  }
+
+  function copyText(text, fallbackEl, okMsg) {
+    function fallback() {
+      if (fallbackEl) {
+        var r = document.createRange();
+        r.selectNodeContents(fallbackEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        toast('Numarayı seçtim, elle kopyalayabilirsin');
+      } else {
+        toast('Kopyalanamadı');
+      }
+    }
+    if (window.Android && window.Android.copy) { try { window.Android.copy(text); toast(okMsg); return; } catch (e) {} }
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } catch (e) { fallback(); }
+  }
+
+  function counts() {
+    var done = 0, ok = 0;
+    P.forEach(function (p) {
+      var s = st(p.id);
+      if (s !== 'bekliyor') done++;
+      if (s === 'evet') ok++;
+    });
+    return { done: done, ok: ok, total: P.length };
+  }
+
+  function renderProgress() {
+    var c = counts();
+    $('p-done').innerHTML = 'Görüşülen <b>' + c.done + '</b> / ' + c.total;
+    $('p-ok').innerHTML = 'Evet diyen <b>' + c.ok + '</b>';
+    $('bar-ok').style.width = (c.ok / c.total * 100) + '%';
+    $('bar-done').style.width = ((c.done - c.ok) / c.total * 100) + '%';
+  }
+
+  function renderTabs() {
+    [1, 2].forEach(function (d) {
+      var n = P.filter(function (p) { return p.day === d; }).length;
+      $('t2-' + d).textContent = n + ' yer · ' + DAYS[d].sub;
+      $('tab-' + d).setAttribute('aria-selected', d === day ? 'true' : 'false');
+    });
+    $('dayinfo').textContent = DAYS[day].info;
+  }
+
+  function renderFilters() {
+    var dayList = P.filter(function (p) { return p.day === day; });
+    var defs = [['hepsi', 'Tümü'], ['bekliyor', 'Bekliyor'], ['gorustum', 'Görüştüm'], ['evet', 'Evet'], ['hayir', 'Hayır']];
+    $('filters').innerHTML = defs.map(function (d) {
+      var n = d[0] === 'hepsi' ? dayList.length : dayList.filter(function (p) { return st(p.id) === d[0]; }).length;
+      return '<button type="button" class="chip" data-filter="' + d[0] + '" aria-pressed="' + (filter === d[0]) + '">' + d[1] + ' ' + n + '</button>';
+    }).join('');
+  }
+
+  function cardHtml(p) {
+    var s = st(p.id);
+    var badges = p.badges.map(function (b) { return '<span class="badge' + (b[1] ? ' warn' : '') + '">' + b[0] + '</span>'; }).join('');
+    var seg = STATUS.map(function (x) {
+      return '<button type="button" data-act="status" data-id="' + p.id + '" data-val="' + x.v + '" aria-pressed="' + (s === x.v) + '">' + x.l + '</button>';
+    }).join('');
+    return '<li class="stop" data-state="' + s + '">' +
+      '<div class="rail"><span class="time">' + p.time + '</span><span class="dot"></span><span class="line"></span></div>' +
+      '<div class="card">' +
+        '<div class="head"><h3>' + p.name + '</h3><span class="rate">' + p.rating + ' puan</span></div>' +
+        '<p class="meta">' + p.cat + ' · ' + p.hours + '</p>' +
+        (badges ? '<div class="badges">' + badges + '</div>' : '') +
+        '<div class="phone">' +
+          '<span class="num" id="num-' + p.id + '">' + p.phone + '</span>' +
+          '<a class="act primary" href="tel:' + tel(p.phone) + '">Ara</a>' +
+          '<button type="button" class="act" data-act="copy" data-id="' + p.id + '">Kopyala</button>' +
+          '<a class="act" href="' + p.map + '" target="_blank" rel="noopener">Harita</a>' +
+        '</div>' +
+        '<div class="seg" role="group" aria-label="' + p.name + ' durumu">' + seg + '</div>' +
+        '<input class="note" type="text" id="note-' + p.id + '" data-id="' + p.id + '" placeholder="Not: kiminle konuştun, ne dediler" autocomplete="off">' +
+      '</div></li>';
+  }
+
+  function renderList() {
+    var items = P.filter(function (p) {
+      return p.day === day && (filter === 'hepsi' || st(p.id) === filter);
+    });
+    if (!items.length) {
+      listEl.innerHTML = '<li class="empty">Bu filtrede mekan yok.</li>';
+      return;
+    }
+    listEl.innerHTML = items.map(cardHtml).join('');
+    items.forEach(function (p) {
+      var inp = $('note-' + p.id);
+      if (inp) inp.value = state.n[p.id] || '';
+    });
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderFilters();
+    renderProgress();
+    renderList();
+  }
+
+  function byId(id) { return P.filter(function (p) { return p.id === id; })[0]; }
+
+  listEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    if (b.getAttribute('data-act') === 'status') {
+      state.s[id] = b.getAttribute('data-val');
+      save();
+      var y = window.scrollY;
+      renderFilters();
+      renderProgress();
+      renderList();
+      window.scrollTo(0, y);
+    } else if (b.getAttribute('data-act') === 'copy') {
+      var p = byId(id);
+      copyText(p.phone, $('num-' + id), p.phone + ' kopyalandı');
+    }
+  });
+
+  listEl.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('note')) {
+      state.n[t.getAttribute('data-id')] = t.value;
+      save();
+    }
+  });
+
+  $('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    filter = b.getAttribute('data-filter');
+    renderFilters();
+    renderList();
+  });
+
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-day]');
+    if (!b) return;
+    setDay(parseInt(b.getAttribute('data-day'), 10), true);
+  });
+
+  function setDay(d, updateHash) {
+    day = d;
+    filter = 'hepsi';
+    if (updateHash) { try { location.hash = 'gun-' + d; } catch (e) {} }
+    renderAll();
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', function () {
+    var d = location.hash === '#gun-2' ? 2 : 1;
+    if (d !== day) setDay(d, false);
+  });
+
+  $('copy-summary').addEventListener('click', function () {
+    var yes = P.filter(function (p) { return st(p.id) === 'evet'; });
+    var talked = P.filter(function (p) { return st(p.id) === 'gorustum'; });
+    var waiting = P.filter(function (p) { return st(p.id) === 'bekliyor'; });
+    var lines = ['Vize haftası sponsor özeti'];
+    lines.push('', 'Evet diyenler (' + yes.length + '):');
+    yes.forEach(function (p) { lines.push('- ' + p.name + ' ' + p.phone + (state.n[p.id] ? ' (' + state.n[p.id] + ')' : '')); });
+    lines.push('', 'Görüşüldü, cevap bekleniyor (' + talked.length + '):');
+    talked.forEach(function (p) { lines.push('- ' + p.name + ' ' + p.phone + (state.n[p.id] ? ' (' + state.n[p.id] + ')' : '')); });
+    lines.push('', 'Henüz görüşülmeyen: ' + waiting.length);
+    copyText(lines.join('\n'), null, 'Özet kopyalandı');
+  });
+
+  var resetArmed = false;
+  $('reset').addEventListener('click', function () {
+    var b = $('reset');
+    if (!resetArmed) {
+      resetArmed = true;
+      b.textContent = 'Emin misin? Tekrar dokun';
+      setTimeout(function () { resetArmed = false; b.textContent = 'Durumları sıfırla'; }, 4000);
+      return;
+    }
+    resetArmed = false;
+    b.textContent = 'Durumları sıfırla';
+    state = { s: {}, n: {} };
+    save();
+    renderAll();
+    toast('Durumlar ve notlar sıfırlandı');
+  });
+
+  if (location.hash === '#gun-2') day = 2;
+  renderAll();
+})();
+</script>
+
+</body></html>
