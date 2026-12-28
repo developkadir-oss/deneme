@@ -27,3 +27,9 @@ olasılığı, varlıkların sürüklenmesi, oynaklıkları ve korelasyonları, 
 - TCMB'nin enflasyona rağmen sert faiz indirdiği bir rejim değişikliği modelde yok.
 - Politika faizi getirisi brüttür, stopaj düşülmemiştir.
 - Yatırım tavsiyesi değildir.
+
+## Ek: 1 milyar yol (28 Aralık 2026)
+
+`python3 milyar.py 1000000000 200000 4 sonuc_1milyar.json` (4 çekirdekte 33 dakika). Model aynı, yollar saklanmıyor,
+histogramda toplanıyor. Medyanlar 1 milyonluk koşudan en fazla %0,12 farklı. Kazanç nadir senaryolarda:
+JSON'da %0,1 ve %99,9 uçları ile olay sayaçları var. Bu uçlar varsayımlara medyandan çok daha duyarlıdır.
